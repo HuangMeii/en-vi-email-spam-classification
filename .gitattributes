@@ -1,0 +1,28 @@
+# Normalize line endings on commit
+* text=auto
+
+# Source code
+*.py text diff=python
+*.sh text
+*.yaml text
+*.yml text
+*.json text
+
+# Data formats
+*.csv text
+*.txt text
+*.md text
+
+# Notebooks: treat as text for diffs, but avoid noisy merge conflicts
+*.ipynb text
+
+# Documents and binaries
+*.png binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.h5 binary
+
+# Windows scripts must keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf

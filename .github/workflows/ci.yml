@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate configs (YAML)
+        run: python -c "import yaml, glob; [yaml.safe_load(open(f, encoding='utf-8')) for f in glob.glob('configs/**/*.yaml', recursive=True) + glob.glob('.github/workflows/*.yml')]"
+
+      - name: Compile Python sources
+        run: python -m compileall -q scripts src
+
+      - name: Validate notebooks (JSON)
+        run: python -c "import json, glob; [json.load(open(f, encoding='utf-8')) for f in glob.glob('notebooks/*.ipynb') + glob.glob('data/raw/spam_mails_fair_2025/v1.0.0/*.ipynb')]"
+
+      - name: Check required data files exist
+        run: |
+          test -f data/raw/spam_mails_fair_2025/v1.0.0/data/spam_ham_dataset.csv
+          test -f data/reports/eda/spam_mails_label_distribution.csv

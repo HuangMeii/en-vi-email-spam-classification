@@ -1,0 +1,8 @@
+# Core EDA / data analysis
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+
+# Notebooks
+jupyterlab>=4.0
+notebook>=7.0

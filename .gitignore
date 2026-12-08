@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- Environments ---
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# --- Jupyter / Notebook ---
+.ipynb_checkpoints/
+*.pyc
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs / temp ---
+*.log
+*.tmp
+*.bak
+
+# --- Test / coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- ML artifacts (local runs; tracked artifacts live in data/raw and data/reports) ---
+wandb/
+mlruns/
+
+# --- Local scratch files ---
+_probe*.txt
+_tree*.txt
+_state*.txt

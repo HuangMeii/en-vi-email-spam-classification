@@ -1,0 +1,20 @@
+# Project paths configuration
+# All paths are relative to the repository root.
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: data/models
+  reports: data/reports
+  reports_eda: data/reports/eda
+  docs: docs
+  notebooks: notebooks
+  scripts: scripts
+  src: src
+  tests: tests
+
+datasets:
+  spam_mails_fair_2025:
+    version: v1.0.0
+    path: data/raw/spam_mails_fair_2025/v1.0.0
+    data_file: data/spam_ham_dataset.csv
